@@ -16,6 +16,10 @@ Open `http://localhost:4173`. There is no build step, runtime dependency, analyt
 
 ## Publish
 
+Live site: https://ai4anything-lab.github.io/robo-showcase/
+
+Maintained by [AI4Anything-Lab](https://github.com/AI4Anything-Lab). The former personal Pages address redirects here.
+
 GitHub Pages: deploy the `main` branch, repository root. `.nojekyll` ensures assets are served as-is. All local paths are relative so project Pages works without rewriting.
 
 ## Evidence
@@ -38,7 +42,7 @@ Only curated recordings, generated policies and result summaries are published. 
 - User-controlled video playback and reduced-motion support.
 - Evidence links and reproducibility information.
 
-Main project: https://github.com/hxx90/coding-agent-harness/tree/codex/robo-hardware-harness
+Main project: https://github.com/AI4Anything-Lab/robo-harness
 
 ## Advanced challenge previews
 
