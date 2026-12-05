@@ -132,6 +132,8 @@ maintained by AI4Anything-Lab and builds on Mistral Vibe, MuJoCo and Robosuite.
 
 ## Source-preview installation and acceptance
 
-Use the [canonical first-run guide](https://github.com/AI4Anything-Lab/robo-harness/blob/main/docs/getting-started.md).
-The [2026-12-05 clean-environment Lift acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/main/docs/release/robo-v0.1.0/README.md) includes original video/policy, independent verification and explicit limits.
+[Robo v0.1.0 release](https://github.com/AI4Anything-Lab/robo-harness/releases/tag/robo-v0.1.0) fixes the accepted source version, checks and supported scope.
+
+Use the [canonical first-run guide](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.0/docs/getting-started.md).
+The [2026-12-05 clean-environment Lift acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.0/docs/release/robo-v0.1.0/README.md) includes original video/policy, independent verification and explicit limits.
 Historical gallery records above retain their original dates and versions.
