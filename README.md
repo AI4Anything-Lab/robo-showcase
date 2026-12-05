@@ -122,3 +122,16 @@ Base code 6802868 plus a local dual-nut extension; exact runtime hashes are in
 `dual-assembly/candidate-files.json`. H1 was available and called twice. This is
 one successful scene, not a success-rate estimate. The previous single-nut
 collection retains its own videos, source version and evidence.
+
+## License and attribution
+
+Website code and project-created media use Apache-2.0; see [LICENSE](LICENSE).
+Original simulation assets remain subject to their upstream notices. Bundled fonts
+retain their separate OFL licenses in `assets/fonts/`. Robo is independently
+maintained by AI4Anything-Lab and builds on Mistral Vibe, MuJoCo and Robosuite.
+
+## Source-preview installation and acceptance
+
+Use the [canonical first-run guide](https://github.com/AI4Anything-Lab/robo-harness/blob/main/docs/getting-started.md).
+The [2026-12-05 clean-environment Lift acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/main/docs/release/robo-v0.1.0/README.md) includes original video/policy, independent verification and explicit limits.
+Historical gallery records above retain their original dates and versions.
