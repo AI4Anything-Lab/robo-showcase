@@ -132,8 +132,9 @@ maintained by AI4Anything-Lab and builds on Mistral Vibe, MuJoCo and Robosuite.
 
 ## Source-preview installation and acceptance
 
-[Robo v0.1.1 release](https://github.com/AI4Anything-Lab/robo-harness/releases/tag/robo-v0.1.1) pins the source version and documents the public-user fixes: safe source updates, smoke truncation protection, honest price estimates, consistent first-run labels and versioned H1 limits. No new autonomous task acceptance is claimed for this patch.
+[Robo v0.1.2 release](https://github.com/AI4Anything-Lab/robo-harness/releases/tag/robo-v0.1.2) fixes hardware lifecycle races, profile-aware session resume and hash-locked fallback installation. Exact duplicate policy feedback is referenced without losing unique evidence.
 
-Use the [canonical first-run guide](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.1/docs/getting-started.md).
-The [2026-12-05 clean-environment Lift acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.0/docs/release/robo-v0.1.0/README.md) includes original video/policy, independent verification and explicit limits.
+Use the [canonical first-run guide](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.2/docs/getting-started.md).
+The [2026-12-06 Lift acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.2/docs/release/robo-v0.1.2/README.md) includes the original video, rejected and successful policies, independent verification and actor cleanup. One trial: 11 requests, 72.2 seconds; not a success-rate estimate. It used the existing installation; clean-environment installation/render/connection checks were separate.
+The [2026-12-05 clean-environment acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.0/docs/release/robo-v0.1.0/README.md) remains historical evidence.
 Historical gallery records above retain their original dates and versions.
