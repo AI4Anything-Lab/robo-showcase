@@ -1,6 +1,10 @@
 # ROBO — Language in. Motion out.
 
-A static, bilingual showcase of the Robo embodied-agent project.
+A static, bilingual showcase of Robo, an open-source harness for language-driven robot control.
+
+Robo provides the runtime in which a model observes, generates policies and acts.
+The running model-plus-harness system is described as the agent in demo captions;
+the project itself is positioned as an embodied-agent harness.
 
 The site presents **selected real autonomous CLI simulation runs**, original model-generated policy files, and independently checked task results. It does not claim an aggregate success rate, official benchmark standing or physical robot validation.
 

@@ -1,4 +1,4 @@
-import { homepageZh } from './content-zh.js?v=11';
+import { homepageZh } from './content-zh.js?v=12';
 import { runs } from './assets/runs.js?v=9';
 
 const $ = (selector) => document.querySelector(selector);
