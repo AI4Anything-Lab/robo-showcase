@@ -38,7 +38,8 @@ Only curated recordings, generated policies and result summaries are published. 
 
 - Nine experiment tabs with keyboard arrow / Home / End navigation.
 - Original policy selector, download and copy.
-- English / Chinese interface.
+- English / Chinese homepage, with browser-language initialization and a saved user preference.
+- Stable run deep links, including `#run-resume`. Assembly detail pages retain their English evidence text.
 - User-controlled video playback and reduced-motion support.
 - Evidence links and reproducibility information.
 
@@ -138,3 +139,19 @@ Use the [canonical first-run guide](https://github.com/AI4Anything-Lab/robo-harn
 The [2026-12-06 Lift acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.2/docs/release/robo-v0.1.2/README.md) includes the original video, rejected and successful policies, independent verification and actor cleanup. One trial: 11 requests, 72.2 seconds; not a success-rate estimate. It used the existing installation; clean-environment installation/render/connection checks were separate.
 The [2026-12-05 clean-environment acceptance](https://github.com/AI4Anything-Lab/robo-harness/blob/robo-v0.1.0/docs/release/robo-v0.1.0/README.md) remains historical evidence.
 Historical gallery records above retain their original dates and versions.
+
+## Homepage content structure
+
+The homepage addresses robot agent developers and leads toward a first local
+simulation run: positioning → complete dual-nut case → framework responsibilities
+→ capability boundaries → first-run guide → experiment archive → research directions.
+
+The featured case uses `dual-assembly/data.json` and its evidence report. Its
+8m 51s / 31 requests / 16 reached moves / eight checks are one recorded trial,
+not a rate estimate. The scope table links each claim to a record or the project
+evidence ledger. Installation and acceptance remain pinned to `robo-v0.1.2`;
+historical recordings retain their dates and conditions. No media, policy,
+measurement or evidence payload is changed by this content update.
+
+English homepage copy lives in `index.html`; its revised Chinese copy lives in
+`content-zh.js`. Keep the two aligned when changing a claim or boundary.

@@ -1,10 +1,11 @@
+import { homepageZh } from './content-zh.js?v=10';
 import { runs } from './assets/runs.js?v=9';
 
 const $ = (selector) => document.querySelector(selector);
 const sourceCache = new Map();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let language = 'en';
-// Open in English even when a previous visit selected Chinese.
+let language = navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+try { const saved = localStorage.getItem('robo-language'); if (saved === 'en' || saved === 'zh') language = saved; } catch { /* Storage may be unavailable. */ }
 let selected = runs.find((run) => run.id === 'dual-nut');
 let source = '';
 let sourceVersion = 0;
@@ -57,6 +58,7 @@ Object.assign(zh, {
   "challengeDisclosure": "分拣并改顺序已有真实验证录像。物体移位和拆塔重建仍是未验证的场景示意。这些精选实跑不代表总体成功率。",
   "challengeRecordings": "观看已验证的实跑 ↓"
 });
+Object.assign(zh, homepageZh);
 const descriptions = {
   lift:{title:'LIFT / GRASP & RAISE',prompt:{en:'“Grasp the red cube, lift it, and independently verify the result.”',zh:'“抓起红方块，将它抬升，并独立验证任务结果。”'},notes:{en:'Selected autonomous Lift run, seed 911. The model generated one policy; 3 moves reached their targets and lift_object passed. Model: claude-fable-5. H1 was off. Historical bounded protocol. These displayed task prompts are concise translations, not byte-for-byte transcripts.',zh:'精选自主 Lift 记录，seed 911。模型生成一段策略，三次移动全部到位，lift_object 验证通过。使用 claude-fable-5，H1 关闭，属于历史有界协议。页面任务指令为精简译文，并非完整会话原文。'}},
   stack:{title:'STACK / PLACE & RELEASE',prompt:{en:'“Stack the red cube on the green cube. Release, retreat, and verify stability.”',zh:'“把红方块叠在绿方块上，松爪、撤离，再确认稳定。”'},notes:{en:'Selected autonomous Stack run, seed 1202. Two original policies are available above. A not_connected error was corrected by the agent before it completed the task. 6 moves reached; independent verification passed with 23 stable cycles. H1 off. Historical bounded protocol.',zh:'精选自主 Stack 记录，seed 1202。上方可切换两份原始策略。模型自行纠正了 not_connected 错误，随后完成任务。六次移动到位，独立验证通过，稳定窗口为 23 周期。H1 关闭，属于历史有界协议。'}},
@@ -93,7 +95,7 @@ async function loadPolicy(index=0){
 }
 function renderRunText(){
   const info=descriptions[selected.id]||selected.presentation;$('#run-title').textContent=info.title;$('#run-seed').textContent=`SEED ${selected.seed}`;$('#run-prompt').textContent=info.prompt[language];$('#run-notes').textContent=info.notes[language];
-  $('#metric-result').innerHTML=(language==='zh'?'通过':'PASSED')+' <i>↗</i>';
+  $('#metric-result').textContent=language==='zh'?'通过':'PASSED';
   $('#run-outcome').textContent=info.outcome?.[language]||'';$('#run-outcome').hidden=!info.outcome;
   $('#metric-time').innerHTML=`${selected.elapsed_seconds.toFixed(1)} <small>s</small>`;
   $('#metric-calls').textContent=selected.model_calls;$('#metric-motion').textContent=`${selected.control_reached} / ${selected.control_attempts}`;
@@ -108,12 +110,14 @@ async function selectRun(id,{autoplay=false}={}){
   const video=$('#run-video');video.pause();video.src=selected.video;video.poster=selected.poster;video.setAttribute('aria-label',`${selected.id} recorded autonomous experiment`);video.load();
   $('#policy-select').replaceChildren(...selected.policies.map((policy,i)=>{const option=document.createElement('option');option.value=i;option.textContent=policy.label;return option;}));
   $('#run-details').hidden=true;$('#details-toggle').setAttribute('aria-expanded','false');renderRunText();
-  const nextHash=selected.id==='resume'?'#experiments':`#run-${selected.id}`;if(autoplay){history.replaceState(null,'',nextHash);video.play().catch(()=>{});}
+  const nextHash=`#run-${selected.id}`;if(autoplay){history.replaceState(null,'',nextHash);video.play().catch(()=>{});}
   const policyIndex=selected.default_policy||0;$('#policy-select').value=String(policyIndex);await loadPolicy(policyIndex);
 }
 function setLanguage(lang){
   language=lang;try{localStorage.setItem('robo-language',lang);}catch{/* Preference is optional. */}
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.title=lang==='zh'?'Robo — 构建与调试机器人 Agent':'Robo — Build and inspect robot agents';
+  $('.scope-table').setAttribute('aria-label',lang==='zh'?'能力与边界表':'Capabilities and limits table');
   for(const [node,original] of originalText){node.innerHTML=lang==='zh'?(zh[node.dataset.i18n]||original):original;}
   $('#language').textContent=lang==='zh'?'EN':'中文';$('#language').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换到中文');renderRunText();syncHeroButton();
 }
