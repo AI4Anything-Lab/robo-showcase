@@ -1,10 +1,11 @@
-import { homepageZh } from './content-zh.js?v=10';
+import { homepageZh } from './content-zh.js?v=11';
 import { runs } from './assets/runs.js?v=9';
 
 const $ = (selector) => document.querySelector(selector);
 const sourceCache = new Map();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let language = navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+// First visits open in English; an explicit language choice is remembered.
+let language = 'en';
 try { const saved = localStorage.getItem('robo-language'); if (saved === 'en' || saved === 'zh') language = saved; } catch { /* Storage may be unavailable. */ }
 let selected = runs.find((run) => run.id === 'dual-nut');
 let source = '';
@@ -116,7 +117,7 @@ async function selectRun(id,{autoplay=false}={}){
 function setLanguage(lang){
   language=lang;try{localStorage.setItem('robo-language',lang);}catch{/* Preference is optional. */}
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  document.title=lang==='zh'?'Robo — 构建与调试机器人 Agent':'Robo — Build and inspect robot agents';
+  document.title=lang==='zh'?'ROBO — 语言输入，行动输出。':'ROBO — Language in. Motion out.';
   $('.scope-table').setAttribute('aria-label',lang==='zh'?'能力与边界表':'Capabilities and limits table');
   for(const [node,original] of originalText){node.innerHTML=lang==='zh'?(zh[node.dataset.i18n]||original):original;}
   $('#language').textContent=lang==='zh'?'EN':'中文';$('#language').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换到中文');renderRunText();syncHeroButton();

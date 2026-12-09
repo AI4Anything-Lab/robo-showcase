@@ -38,7 +38,7 @@ Only curated recordings, generated policies and result summaries are published. 
 
 - Nine experiment tabs with keyboard arrow / Home / End navigation.
 - Original policy selector, download and copy.
-- English / Chinese homepage, with browser-language initialization and a saved user preference.
+- English / Chinese homepage, with English on first visit and a saved explicit user preference.
 - Stable run deep links, including `#run-resume`. Assembly detail pages retain their English evidence text.
 - User-controlled video playback and reduced-motion support.
 - Evidence links and reproducibility information.
@@ -142,9 +142,13 @@ Historical gallery records above retain their original dates and versions.
 
 ## Homepage content structure
 
-The homepage addresses robot agent developers and leads toward a first local
-simulation run: positioning → complete dual-nut case → framework responsibilities
-→ capability boundaries → first-run guide → experiment archive → research directions.
+The homepage presents project results: a concise concept → the demo gallery →
+a closer look at assembly → how it works → current capabilities → pause/resume
+and research directions → source and local setup. The hero deliberately avoids
+a task inventory, developer onboarding language or auditability slogans.
+
+English is the first-visit default. The language switch remembers the visitor’s
+explicit choice. Personal roles and portfolio narratives are outside this site’s scope.
 
 The featured case uses `dual-assembly/data.json` and its evidence report. Its
 8m 51s / 31 requests / 16 reached moves / eight checks are one recorded trial,
@@ -153,5 +157,5 @@ evidence ledger. Installation and acceptance remain pinned to `robo-v0.1.2`;
 historical recordings retain their dates and conditions. No media, policy,
 measurement or evidence payload is changed by this content update.
 
-English homepage copy lives in `index.html`; its revised Chinese copy lives in
+English homepage copy lives in `index.html`; its Chinese copy lives in
 `content-zh.js`. Keep the two aligned when changing a claim or boundary.
