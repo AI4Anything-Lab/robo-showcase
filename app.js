@@ -13,6 +13,7 @@ let heroUserPaused = false;
 let heroVisible = false;
 const originalText = new Map([...document.querySelectorAll('[data-i18n]')].map((node) => [node, node.innerHTML]));
 const zh = {
+  openLab:'打开 3D 堆叠实验室',
   assemblyEyebrow:'新增 / 自主装配工位',assemblyTitle:'先预演路线，<br>再执行装配。',assemblySummary:'三个固定场景，三次独立验证通过。<br>完整工业画面、失败记录与原始策略代码。',assemblyBoundary:'工业画面由记录状态重绘，模型所见 RGB-D 未改变。这是已知场景的小样本检查，不代表长期成功率。录像早于最新初始化修复；上方独立的双件 demo 使用了稳定初始化。',assemblyWatch:'查看三场完整装配记录 ↗',
 
   navWork:'实验现场',navSystem:'如何运作',navEvidence:'结果证据',eyebrow:'具身智能实验室',
@@ -114,6 +115,7 @@ async function selectRun(id,{autoplay=false}={}){
 function setLanguage(lang){
   language=lang;try{localStorage.setItem('robo-language',lang);}catch{/* Preference is optional. */}
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  $('#lab-link').href='lab/#lang='+lang;
   for(const [node,original] of originalText){node.innerHTML=lang==='zh'?(zh[node.dataset.i18n]||original):original;}
   $('#language').textContent=lang==='zh'?'EN':'中文';$('#language').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换到中文');renderRunText();syncHeroButton();
 }
